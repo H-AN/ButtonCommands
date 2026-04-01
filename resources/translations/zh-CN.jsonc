@@ -1,0 +1,10 @@
+{
+  // {0} = button label, {1} = mapped command display
+  "buttoncommands.announcement.ButtonE": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。",
+  "buttoncommands.announcement.ButtonR": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。",
+  "buttoncommands.announcement.ButtonShift": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。",
+  "buttoncommands.announcement.ButtonTab": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。",
+  "buttoncommands.announcement.ButtonF": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。",
+  "buttoncommands.announcement.ButtonF3": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。",
+  "buttoncommands.announcement.ButtonF4": "[gold][按键提示][default] 输入 [lightyellow]{1}[default] 或按 [lightyellow]{0}[default] 可使用已配置功能。"
+}

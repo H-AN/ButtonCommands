@@ -1,0 +1,10 @@
+{
+  // {0} = button label, {1} = mapped command display
+  "buttoncommands.announcement.ButtonE": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature.",
+  "buttoncommands.announcement.ButtonR": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature.",
+  "buttoncommands.announcement.ButtonShift": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature.",
+  "buttoncommands.announcement.ButtonTab": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature.",
+  "buttoncommands.announcement.ButtonF": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature.",
+  "buttoncommands.announcement.ButtonF3": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature.",
+  "buttoncommands.announcement.ButtonF4": "[gold][Hotkey][default] Type [lightyellow]{1}[default] or press [lightyellow]{0}[default] to use the configured feature."
+}

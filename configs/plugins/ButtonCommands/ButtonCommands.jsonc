@@ -1,0 +1,79 @@
+﻿{
+  "ButtonCommandsCFG": {
+    // Master switch for the whole plugin.
+    "Enable": true,
+
+    // Whether fake clients/bots are allowed to trigger mapped commands.
+    "AllowBots": false,
+
+    // For direct key events, true means only trigger on key-down.
+    "TriggerOnlyOnPressed": true,
+
+    // Minimum interval between two triggers of the same binding for one player.
+    "PerBindingCooldownMs": 120,
+
+    // Enable the round-based chat announcement timer.
+    "EnableGlobalAnnouncementTimer": true,
+
+    // The service starts a 1-second repeating timer on round start and
+    // randomly rotates one enabled announcement each time this interval elapses.
+    "GlobalAnnouncementIntervalSeconds": 90,
+
+    // Reserve Ctrl to close all SwiftlyS2 menus for the player.
+    "UseCtrlCloseAllMenus": true,
+
+    // Announcement text is no longer configured here.
+    // Edit resources/translations/zh-CN.jsonc or en.jsonc instead:
+    // buttoncommands.announcement.ButtonE
+    // buttoncommands.announcement.ButtonR
+    // buttoncommands.announcement.ButtonShift
+    // buttoncommands.announcement.ButtonTab
+    // buttoncommands.announcement.ButtonF
+    // buttoncommands.announcement.ButtonF3
+    // buttoncommands.announcement.ButtonF4
+    "ButtonE": {
+      "Enable": true,
+      "Command": "sw_shop",
+      // Leave empty to allow everyone. Use SwiftlyS2 permission strings like "admin.access" or "admin.*".
+      // Separate multiple permissions with ",".
+      "AdminFlag": "",
+      "EnableMessage": false
+    },
+    "ButtonR": {
+      "Enable": true,
+      "Command": "sw_shop",
+      "AdminFlag": "",
+      "EnableMessage": false
+    },
+    "ButtonShift": {
+      "Enable": true,
+      "Command": "sw_shop",
+      "AdminFlag": "",
+      "EnableMessage": false
+    },
+    "ButtonTab": {
+      "Enable": true,
+      "Command": "sw_shop",
+      "AdminFlag": "",
+      "EnableMessage": false
+    },
+    "ButtonF": {
+      "Enable": true,
+      "Command": "sw_shop",
+      "AdminFlag": "",
+      "EnableMessage": false
+    },
+    "ButtonF3": {
+      "Enable": true,
+      "Command": "sw_zclass",
+      "AdminFlag": "",
+      "EnableMessage": true
+    },
+    "ButtonF4": {
+      "Enable": true,
+      "Command": "sw_zmenu",
+      "AdminFlag": "",
+      "EnableMessage": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Codex local build/temp output
+codex-build/
+codex-out*/
+codex-obj*/
+src/codex-build/
+src/codex-out*/
+src/codex-obj*/
+
+# IDE / local user state
+.vs/
+.idea/
+*.user
+*.suo
