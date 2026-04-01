@@ -8,15 +8,42 @@
 
 # ButtonCommands
 
-`ButtonCommands` 用于把一组固定、适合 CS2 的按键或别名输入映射到自定义命令，并以触发玩家自身身份执行这些命令。
+`ButtonCommands` 是一个 SwiftlyS2 插件，用于把一组固定、稳定、适合 CS2 使用的按键或别名输入映射到自定义命令，并以触发玩家自身身份执行这些命令。
 
-当前版本只保留了你确认真正实用的映射：
+它适用于希望为商店、菜单、职业选择或管理功能提供快捷键入口的服务器，而不必完全依赖聊天命令。
+
+当前支持的输入包括：
 
 - 直接按键：`ButtonE`、`ButtonR`、`ButtonShift`、`ButtonTab`、`ButtonF`
-- F 键别名映射：`ButtonF3`、`ButtonF4`
-- 保留的菜单关闭按键：`UseCtrlCloseAllMenus`
+- 基于别名的按键：`ButtonF3`、`ButtonF4`
+- 保留菜单关闭开关：`UseCtrlCloseAllMenus`
 
-每个映射都是一个独立配置组，带自己的 `Enable` 开关。关闭的组不会加入运行时映射表，也不会被 Hook。
+每个映射组都拥有独立的 `Enable` 开关。关闭的组不会加入运行时映射表，也不会被 Hook。
+
+## 功能特性
+
+- 固定且适合服务器使用的 CS2 热键映射集合
+- 每个映射组可独立启用或关闭
+- 每个映射组支持管理员权限限制
+- 每个映射组可单独决定是否加入公告轮播池
+- 提供保留按键 `Ctrl` 关闭全部 SwiftlyS2 菜单
+- 当 SwiftlyS2 菜单已打开时自动屏蔽本插件热键
+- 公告系统基于回合定时器实现，不依赖 `OnTick`
+
+## 安装方式
+
+1. 构建插件：
+
+```powershell
+dotnet build .\src\ButtonCommands.csproj
+```
+
+2. 将生成的文件放入服务器插件目录。
+3. 编辑 `configs/plugins/ButtonCommands/ButtonCommands.jsonc`。
+4. 如需自定义公告文本，编辑：
+
+- `resources/translations/zh-CN.jsonc`
+- `resources/translations/en.jsonc`
 
 ## 项目结构
 
@@ -131,7 +158,7 @@
 ## 行为说明
 
 - `ButtonF3` 和 `ButtonF4` 是面向配置文件的命名，内部仍然分别基于客户端稳定别名 `autobuy` 和 `rebuy` 实现。
-- 当别名型映射命中后，原始客户端别名会被拦截，并替换为你配置的命令。
+- 当别名型映射命中后，原始客户端别名会被拦截，并替换为配置中的命令。
 - `AdminFlag` 使用 SwiftlyS2 的权限格式，例如 `admin.access`、`admin.teleport`、`admin.*`，规则参考 `sw2-mdwiki`。
 - 如果填写了 `AdminFlag`，无权限玩家会被静默忽略，不会执行命令，也不会额外收到无权限提示。
 - `Ctrl` 不是普通可配置按键组，它只由 `UseCtrlCloseAllMenus` 控制。

@@ -8,17 +8,44 @@
 
 <hr>
 
-`ButtonCommands` maps a small fixed set of CS2-friendly inputs to custom command strings executed as the triggering player.
+`ButtonCommands` is a SwiftlyS2 plugin that maps a small, fixed set of CS2-friendly inputs to custom commands executed as the triggering player.
 
-This version only keeps the mappings you confirmed are useful:
+It is intended for servers that want convenient hotkeys for shops, menus, class selection, or admin utilities without relying only on chat commands.
+
+The plugin currently supports:
 
 - Direct keys: `ButtonE`, `ButtonR`, `ButtonShift`, `ButtonTab`, `ButtonF`
-- F-key alias mappings: `ButtonF3`, `ButtonF4`
+- Alias-backed keys: `ButtonF3`, `ButtonF4`
 - Reserved menu-close toggle: `UseCtrlCloseAllMenus`
 
-Each mapping is a group object with its own `Enable` switch. Disabled groups are not added to the runtime catalog and are not hooked.
+Each mapping is configured as an independent group with its own `Enable` switch. Disabled groups are not added to the runtime binding catalog and are not hooked.
 
-## Layout
+## Features
+
+- Fixed, server-friendly key mapping set for CS2
+- Per-binding enable switch
+- Per-binding admin permission filter
+- Per-binding announcement participation
+- Reserved `Ctrl` menu-close option
+- Automatic suppression while a SwiftlyS2 menu is open
+- Round-based rotating announcements without `OnTick`
+
+## Installation
+
+1. Build the plugin:
+
+```powershell
+dotnet build .\src\ButtonCommands.csproj
+```
+
+2. Place the generated files in the server plugin directory.
+3. Edit `configs/plugins/ButtonCommands/ButtonCommands.jsonc`.
+4. If necessary, customize announcement text in:
+
+- `resources/translations/zh-CN.jsonc`
+- `resources/translations/en.jsonc`
+
+## Project Layout
 
 - `src/ButtonCommands.csproj`
 - `src/ButtonCommands.cs`
@@ -127,8 +154,8 @@ The formatter passes:
 
 ## Notes
 
-- `ButtonF3` and `ButtonF4` are config-facing names. Internally they still hook the stable client aliases `autobuy` and `rebuy`.
-- When an alias-backed mapping matches, the original client alias is blocked and replaced by your configured command.
+- `ButtonF3` and `ButtonF4` are configuration-facing names. Internally they still hook the stable client aliases `autobuy` and `rebuy`.
+- When an alias-backed mapping matches, the original client alias is blocked and replaced by the configured command.
 - `AdminFlag` uses SwiftlyS2 permission strings such as `admin.access`, `admin.teleport`, or `admin.*`, following the patterns shown in `sw2-mdwiki`.
 - If `AdminFlag` is set, players without any of those permissions are silently ignored. The plugin does not execute the command and does not force a no-permission message.
 - `Ctrl` is not a normal mapping group. It is only controlled by `UseCtrlCloseAllMenus`.
