@@ -6,8 +6,6 @@
 
 <hr>
 
----
-
 如果你喜欢这个插件,可以用以下方式支持我,感谢!
 
 If you like this plugin, you can support me in the following ways. Thank you!
