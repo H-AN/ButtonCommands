@@ -172,7 +172,7 @@ dotnet build .\src\ButtonCommands.csproj
 - `AdminFlag` 使用 SwiftlyS2 的权限格式，例如 `admin.access`、`admin.teleport`、`admin.*`，规则参考 `sw2-mdwiki`。
 - 如果填写了 `AdminFlag`，无权限玩家会被静默忽略，不会执行命令，也不会额外收到无权限提示。
 - `Ctrl` 不是普通可配置按键组，它只由 `UseCtrlCloseAllMenus` 控制。
-- 当玩家当前已经打开 SwiftlyS2 菜单时，本插件会屏蔽自己的按键映射和 `ButtonF3` / `ButtonF4` 触发，避免和菜单确认、菜单导航冲突。
+- 一旦 `ButtonF3` 或 `ButtonF4` 已启用映射，本插件就会始终拦截原生 `autobuy` / `rebuy`。如果玩家当前已经打开 SwiftlyS2 菜单，它会吞掉原始别名，但不会继续执行自己映射的快捷命令，以避免菜单冲突。
 - 对于 `ButtonTab` 这类直接按键 Hook，本插件只能静默跳过自己的映射命令，不会去取消游戏原生按键行为。
 - 菜单关闭逻辑使用 SwiftlyS2 的菜单 API 来关闭玩家当前菜单和活动菜单。
 - 公告系统不再使用 `OnTick`。现在会在每回合开始时创建一个 1 秒循环的 Scheduler Timer，并在达到 `GlobalAnnouncementIntervalSeconds` 后随机滚动播放 1 条公告。

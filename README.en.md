@@ -169,7 +169,7 @@ The formatter passes:
 - `AdminFlag` uses SwiftlyS2 permission strings such as `admin.access`, `admin.teleport`, or `admin.*`, following the patterns shown in `sw2-mdwiki`.
 - If `AdminFlag` is set, players without any of those permissions are silently ignored. The plugin does not execute the command and does not force a no-permission message.
 - `Ctrl` is not a normal mapping group. It is only controlled by `UseCtrlCloseAllMenus`.
-- When the player already has an SW2 menu open, this plugin suppresses its own mapped keys and `ButtonF3` or `ButtonF4` triggers so menu confirm and navigation keys keep working normally.
+- Once `ButtonF3` or `ButtonF4` is configured, this plugin always supercedes the native `autobuy` or `rebuy` alias. If the player already has an SW2 menu open, it swallows the original alias but skips dispatching its own mapped shortcut to avoid menu conflicts.
 - For direct key hooks such as `ButtonTab`, the plugin can silently skip its own mapped command, but it does not cancel the game's native key behavior.
 - The menu-close logic uses SW2 menu APIs to close the player's current or active menus.
 - The announcement system no longer uses `OnTick`. On each round start it creates a 1-second repeating scheduler timer, waits for `GlobalAnnouncementIntervalSeconds`, then randomly broadcasts one enabled announcement at a time like a rotating ad.

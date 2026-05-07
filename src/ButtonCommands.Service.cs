@@ -94,12 +94,14 @@ internal sealed class ButtonCommandsService
         }
 
         var player = _core.PlayerManager.GetPlayer(playerId);
-        if (HasOpenMenu(player))
+        if (!CanUseBinding(player, binding))
         {
-            return HookResult.Continue;
+            return HookResult.Stop;
         }
 
-        if (!CanUseBinding(player, binding))
+        // Once an alias-backed binding is configured, never fall back to the native
+        // autobuy/rebuy behavior, even if we skip the mapped shortcut while a menu is open.
+        if (HasOpenMenu(player))
         {
             return HookResult.Stop;
         }
