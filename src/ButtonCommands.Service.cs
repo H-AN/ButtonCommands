@@ -387,20 +387,24 @@ internal sealed class ButtonCommandsService
         {
             for (var closedCount = 0; closedCount < MaxMenusToClosePerPress; closedCount++)
             {
-                var currentMenu = _core.MenusAPI.GetCurrentMenu(connectedPlayer);
-                if (currentMenu is null)
+                var currentSession = _core.Menu.GetSession(connectedPlayer);
+
+                if (currentSession is null || !currentSession.IsOpen)
                 {
                     break;
                 }
 
-                _core.MenusAPI.CloseMenuForPlayer(connectedPlayer, currentMenu);
+                currentSession.Menu.Close(connectedPlayer);
             }
 
-            _core.MenusAPI.CloseActiveMenu(connectedPlayer);
+            _core.Menu.CloseFor(connectedPlayer);
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Failed to close menus for player {PlayerId} through the reserved menu-close binding.", connectedPlayer.PlayerID);
+            _logger.LogWarning(
+                ex,
+                "Failed to close menus for player {PlayerId} through the reserved menu-close binding.",
+                connectedPlayer.PlayerID);
         }
     }
 
@@ -413,7 +417,9 @@ internal sealed class ButtonCommandsService
 
         try
         {
-            return _core.MenusAPI.GetCurrentMenu(connectedPlayer) is not null;
+            var session = _core.Menu.GetSession(connectedPlayer);
+
+            return session is not null && session.IsOpen;
         }
         catch (Exception ex)
         {
@@ -421,6 +427,7 @@ internal sealed class ButtonCommandsService
                 ex,
                 "Failed to query current menu for player {PlayerId} while checking whether mapped bindings should be suppressed.",
                 connectedPlayer.PlayerID);
+
             return false;
         }
     }

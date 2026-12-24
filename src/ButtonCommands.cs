@@ -166,6 +166,11 @@ public sealed class ButtonCommands : BasePlugin
 
     private HookResult OnClientCommand(int playerId, string commandLine)
     {
+        /*
+        Core.Logger.LogInformation(
+        $"[ButtonCommands DEBUG] Player={playerId}, Command={commandLine}");
+        */
+
         return _service?.HandleClientCommand(playerId, commandLine) ?? HookResult.Continue;
     }
 
