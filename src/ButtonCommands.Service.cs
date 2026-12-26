@@ -50,7 +50,7 @@ internal sealed class ButtonCommandsService
 
         if (_bindingCatalog.CtrlClosesMenus
             && @event.Pressed
-            && IsCtrlKey(@event.Key.ToString()))
+            && @event.Key == KeyKind.Ctrl)
         {
             var menuPlayer = _core.PlayerManager.GetPlayer(@event.PlayerId);
             CloseMenusForPlayer(menuPlayer);
@@ -385,19 +385,23 @@ internal sealed class ButtonCommandsService
 
         try
         {
-            for (var closedCount = 0; closedCount < MaxMenusToClosePerPress; closedCount++)
+            // Closing a child may synchronously reopen its parent in either menu system.
+            for (var depth = 0; depth < MaxMenusToClosePerPress; depth++)
             {
-                var currentSession = _core.Menu.GetSession(connectedPlayer);
-
-                if (currentSession is null || !currentSession.IsOpen)
+                var session = _core.Menu.GetSession(connectedPlayer);
+                if (session is { IsOpen: true })
                 {
-                    break;
+                    session.Close();
+                    continue;
                 }
 
-                currentSession.Menu.Close(connectedPlayer);
-            }
+                if (!HasClassicMenu(connectedPlayer))
+                    break;
 
-            _core.Menu.CloseFor(connectedPlayer);
+#pragma warning disable CS0618 // ShopCore still opens classic menus.
+                _core.MenusAPI.CloseActiveMenu(connectedPlayer);
+#pragma warning restore CS0618
+            }
         }
         catch (Exception ex)
         {
@@ -406,6 +410,13 @@ internal sealed class ButtonCommandsService
                 "Failed to close menus for player {PlayerId} through the reserved menu-close binding.",
                 connectedPlayer.PlayerID);
         }
+    }
+
+    private bool HasClassicMenu(IPlayer player)
+    {
+#pragma warning disable CS0618 // Classic menus are tracked separately from Core.Menu.
+        return _core.MenusAPI.GetCurrentMenu(player) is not null;
+#pragma warning restore CS0618
     }
 
     private bool HasOpenMenu(IPlayer? player)
@@ -419,7 +430,7 @@ internal sealed class ButtonCommandsService
         {
             var session = _core.Menu.GetSession(connectedPlayer);
 
-            return session is not null && session.IsOpen;
+            return session is { IsOpen: true } || HasClassicMenu(connectedPlayer);
         }
         catch (Exception ex)
         {
@@ -554,13 +565,5 @@ internal sealed class ButtonCommandsService
     private void ResetAnnouncementSchedule()
     {
         _nextAnnouncementAt = 0.0f;
-    }
-
-    private static bool IsCtrlKey(string keyKindName)
-    {
-        return keyKindName.Equals("Ctrl", StringComparison.OrdinalIgnoreCase)
-            || keyKindName.Equals("Control", StringComparison.OrdinalIgnoreCase)
-            || keyKindName.Equals("LeftCtrl", StringComparison.OrdinalIgnoreCase)
-            || keyKindName.Equals("RightCtrl", StringComparison.OrdinalIgnoreCase);
     }
 }

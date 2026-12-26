@@ -14,7 +14,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SwiftlyS2.CS2" Version="*" />
+    <PackageReference Include="SwiftlyS2.CS2" Version="1.5.9-beta.20" />
   </ItemGroup>
 
   <ItemGroup>

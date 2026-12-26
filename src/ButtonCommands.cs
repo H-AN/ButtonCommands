@@ -12,7 +12,7 @@ namespace ButtonCommandsPlugin;
 
 [PluginMetadata(
     Id = "ButtonCommands",
-    Version = "1.0.0",
+    Version = "1.0.1",
     Name = "ButtonCommands",
     Author = "H-AN",
     Description = "Maps supported keys and aliases to custom player commands."
