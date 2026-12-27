@@ -385,22 +385,12 @@ internal sealed class ButtonCommandsService
 
         try
         {
-            // Closing a child may synchronously reopen its parent in either menu system.
+            // Closing a child may synchronously reopen its parent.
             for (var depth = 0; depth < MaxMenusToClosePerPress; depth++)
             {
                 var session = _core.Menu.GetSession(connectedPlayer);
-                if (session is { IsOpen: true })
-                {
-                    session.Close();
-                    continue;
-                }
-
-                if (!HasClassicMenu(connectedPlayer))
-                    break;
-
-#pragma warning disable CS0618 // ShopCore still opens classic menus.
-                _core.MenusAPI.CloseActiveMenu(connectedPlayer);
-#pragma warning restore CS0618
+                if (session is not { IsOpen: true }) break;
+                session.Close();
             }
         }
         catch (Exception ex)
@@ -410,13 +400,6 @@ internal sealed class ButtonCommandsService
                 "Failed to close menus for player {PlayerId} through the reserved menu-close binding.",
                 connectedPlayer.PlayerID);
         }
-    }
-
-    private bool HasClassicMenu(IPlayer player)
-    {
-#pragma warning disable CS0618 // Classic menus are tracked separately from Core.Menu.
-        return _core.MenusAPI.GetCurrentMenu(player) is not null;
-#pragma warning restore CS0618
     }
 
     private bool HasOpenMenu(IPlayer? player)
@@ -430,7 +413,7 @@ internal sealed class ButtonCommandsService
         {
             var session = _core.Menu.GetSession(connectedPlayer);
 
-            return session is { IsOpen: true } || HasClassicMenu(connectedPlayer);
+            return session is { IsOpen: true };
         }
         catch (Exception ex)
         {
